@@ -1,0 +1,8 @@
+{
+  "name": "BHOOMI: AI FARMING COMPANION",
+  "description": "A forest-themed AI platform for plant disease diagnosis, crop advisory, and expert agricultural assistance powered by Gemini.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}

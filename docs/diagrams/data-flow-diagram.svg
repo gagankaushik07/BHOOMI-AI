@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6fbf3"/>
+      <stop offset="100%" stop-color="#e4f0e0"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fbfef9"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#799379" flood-opacity="0.18"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#326a32"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #173417; }
+      .subtitle { font: 500 16px Arial, sans-serif; fill: #587258; }
+      .store { fill: #dcebd8; stroke: #7ea17e; stroke-width: 2.2; rx: 22; filter: url(#shadow); }
+      .process { fill: url(#box); stroke: #86aa86; stroke-width: 2; rx: 22; filter: url(#shadow); }
+      .data { fill: #edf7ea; stroke: #8bb08b; stroke-width: 2; rx: 18; filter: url(#shadow); }
+      .head { font: 700 22px Arial, sans-serif; fill: #234923; }
+      .text { font: 500 15px Arial, sans-serif; fill: #506850; }
+      .arrow { stroke: #326a32; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1400" height="920" fill="url(#bg)"/>
+  <text x="70" y="76" class="title">BHOOMI Data Flow Diagram</text>
+  <text x="70" y="108" class="subtitle">High-level movement of user inputs, AI requests, and persisted outputs</text>
+
+  <rect x="90" y="200" width="220" height="120" class="store"/>
+  <text x="130" y="250" class="head">Farmer/User</text>
+  <text x="130" y="282" class="text">Uploads image, enters</text>
+  <text x="130" y="306" class="text">farm inputs, requests help</text>
+
+  <rect x="390" y="160" width="270" height="130" class="process"/>
+  <text x="430" y="210" class="head">Frontend Input Layer</text>
+  <text x="430" y="242" class="text">React forms, camera capture,</text>
+  <text x="430" y="266" class="text">chat box, validation states</text>
+
+  <rect x="390" y="360" width="270" height="130" class="process"/>
+  <text x="430" y="410" class="head">Feature Processing</text>
+  <text x="430" y="442" class="text">Disease, crop, fertilizer,</text>
+  <text x="430" y="466" class="text">chat, settings workflows</text>
+
+  <rect x="760" y="140" width="280" height="150" class="process"/>
+  <text x="800" y="190" class="head">Gemini Service Layer</text>
+  <text x="800" y="222" class="text">Builds prompts and expects</text>
+  <text x="800" y="246" class="text">structured JSON responses</text>
+
+  <rect x="1120" y="150" width="210" height="130" class="data"/>
+  <text x="1158" y="202" class="head">Gemini API</text>
+  <text x="1158" y="234" class="text">AI model inference</text>
+
+  <rect x="760" y="380" width="280" height="170" class="store"/>
+  <text x="800" y="430" class="head">Firebase / Firestore</text>
+  <text x="800" y="462" class="text">Users, preferences, diagnosis</text>
+  <text x="800" y="486" class="text">history, feedback storage</text>
+
+  <rect x="1120" y="420" width="210" height="120" class="data"/>
+  <text x="1145" y="470" class="head">Stored Records</text>
+  <text x="1145" y="502" class="text">History and profiles</text>
+
+  <rect x="390" y="610" width="270" height="140" class="process"/>
+  <text x="430" y="660" class="head">Rendered Output</text>
+  <text x="430" y="692" class="text">Diagnosis cards, advisory</text>
+  <text x="430" y="716" class="text">results, chat replies, themes</text>
+
+  <rect x="90" y="650" width="220" height="120" class="store"/>
+  <text x="125" y="700" class="head">User Feedback Loop</text>
+  <text x="125" y="732" class="text">Reads results and acts</text>
+
+  <path d="M310 250 L390 225" class="arrow"/>
+  <path d="M525 290 L525 360" class="arrow"/>
+  <path d="M660 225 L760 215" class="arrow"/>
+  <path d="M1040 215 L1120 215" class="arrow"/>
+  <path d="M1225 280 L1225 420" class="arrow"/>
+  <path d="M660 425 L760 450" class="arrow"/>
+  <path d="M1040 465 L1120 480" class="arrow"/>
+  <path d="M525 490 L525 610" class="arrow"/>
+  <path d="M390 690 L310 710" class="arrow"/>
+  <path d="M900 550 L660 650" class="arrow"/>
+</svg>

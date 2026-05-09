@@ -1,0 +1,21 @@
+{
+  "name": "BHOOMI AI - Smart Farming",
+  "short_name": "BHOOMI",
+  "description": "AI-powered agricultural ecosystem for smart farming and crop advisory.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0f7f0",
+  "theme_color": "#2d6e2d",
+  "icons": [
+    {
+      "src": "https://picsum.photos/seed/leaf/192/192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://picsum.photos/seed/leaf/512/512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

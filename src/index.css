@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+  --color-earth-50: #f0f7f0;
+  --color-earth-100: #dcf0dc;
+  --color-earth-200: #b9e0b9;
+  --color-earth-300: #89c689;
+  --color-earth-400: #57a557;
+  --color-earth-500: #3b8a3b;
+  --color-earth-600: #2d6e2d;
+  --color-earth-700: #255825;
+  --color-earth-800: #1f461f;
+  --color-earth-900: #1a3a1a;
+}
+
+@layer base {
+  body {
+    @apply bg-earth-50 text-earth-900 font-sans antialiased;
+    background-image: radial-gradient(circle at 20% 20%, rgba(45, 110, 45, 0.05) 0%, transparent 40%),
+                      radial-gradient(circle at 80% 80%, rgba(45, 110, 45, 0.05) 0%, transparent 40%);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+.card-organic {
+  @apply bg-white/80 backdrop-blur-md rounded-[32px] shadow-sm border border-earth-100 p-6 hover:shadow-md transition-all duration-300;
+}
+
+.btn-organic {
+  @apply bg-earth-600 text-white rounded-full px-6 py-3 font-medium transition-all hover:bg-earth-700 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.pill-image {
+  @apply rounded-[40px] overflow-hidden aspect-[3/4] object-cover;
+}
+
+.active-tab {
+  @apply underline underline-offset-8 decoration-2 decoration-earth-600;
+}
+
+/* Theme Overrides */
+:root.dark {
+  --color-earth-50: #0a0f0a;
+  --color-earth-100: #1a2a1a;
+  --color-earth-200: #2a4a2a;
+  --color-earth-300: #3a6a3a;
+  --color-earth-400: #4a8a4a;
+  --color-earth-500: #5aa55a;
+  --color-earth-600: #6ac56a;
+  --color-earth-700: #7ae57a;
+  --color-earth-800: #8aff8a;
+  --color-earth-900: #f0f7f0;
+}
+
+:root.dark body {
+  @apply bg-earth-50 text-earth-900;
+  background-image: radial-gradient(circle at 20% 20%, rgba(106, 197, 106, 0.05) 0%, transparent 40%),
+                    radial-gradient(circle at 80% 80%, rgba(106, 197, 106, 0.05) 0%, transparent 40%);
+}
+
+:root.dark .card-organic {
+  @apply bg-earth-100/50 border-earth-200/20 text-earth-900;
+}
+
+:root.dark .bg-white {
+  @apply bg-earth-100;
+}
+
+:root.dark .bg-white\/80 {
+  @apply bg-earth-100/80;
+}
+
+:root.light {
+  --color-earth-50: #ffffff;
+  --color-earth-100: #f3f4f6;
+  --color-earth-200: #e5e7eb;
+  --color-earth-300: #d1d5db;
+  --color-earth-400: #9ca3af;
+  --color-earth-500: #6b7280;
+  --color-earth-600: #4b5563;
+  --color-earth-700: #374151;
+  --color-earth-800: #1f2937;
+  --color-earth-900: #111827;
+}
+
+:root.light body {
+  background-image: none;
+}

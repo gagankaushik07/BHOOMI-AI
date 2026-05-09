@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4fbf4"/>
+      <stop offset="100%" stop-color="#e3f1e3"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f7fbf7"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#769376" flood-opacity="0.18"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#2d6e2d"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #163316; }
+      .subtitle { font: 500 16px Arial, sans-serif; fill: #567056; }
+      .box { fill: url(#card); stroke: #8fb18f; stroke-width: 2; rx: 24; filter: url(#shadow); }
+      .box-title { font: 700 24px Arial, sans-serif; fill: #204420; }
+      .box-text { font: 500 16px Arial, sans-serif; fill: #4c654c; }
+      .arrow { stroke: #2d6e2d; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .chip { fill: #dff0df; stroke: #8fb18f; stroke-width: 1.5; rx: 14; }
+      .chip-text { font: 600 14px Arial, sans-serif; fill: #2d5a2d; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="900" fill="url(#bg)"/>
+  <text x="80" y="80" class="title">BHOOMI System Architecture</text>
+  <text x="80" y="110" class="subtitle">React frontend, Firebase services, Gemini AI integration, and Express/Vite delivery pipeline</text>
+
+  <rect x="90" y="190" width="250" height="170" class="box"/>
+  <text x="125" y="240" class="box-title">User Layer</text>
+  <text x="125" y="275" class="box-text">Farmers use mobile or desktop</text>
+  <text x="125" y="305" class="box-text">to sign in, upload images,</text>
+  <text x="125" y="335" class="box-text">request advice, and chat.</text>
+
+  <rect x="430" y="150" width="320" height="250" class="box"/>
+  <text x="465" y="200" class="box-title">Presentation Layer</text>
+  <text x="465" y="235" class="box-text">React 19 application</text>
+  <text x="465" y="265" class="box-text">Layout, Auth, Disease Detection,</text>
+  <text x="465" y="295" class="box-text">Crop Advisory, Fertilizer Advisory,</text>
+  <text x="465" y="325" class="box-text">Chat, Settings, About</text>
+  <rect x="465" y="345" width="120" height="34" class="chip"/>
+  <text x="490" y="367" class="chip-text">Tailwind</text>
+  <rect x="600" y="345" width="110" height="34" class="chip"/>
+  <text x="626" y="367" class="chip-text">Motion</text>
+
+  <rect x="860" y="110" width="340" height="180" class="box"/>
+  <text x="895" y="160" class="box-title">AI Service Layer</text>
+  <text x="895" y="195" class="box-text">Gemini wrapper functions return</text>
+  <text x="895" y="225" class="box-text">structured JSON for disease, crop,</text>
+  <text x="895" y="255" class="box-text">fertilizer, and chat responses.</text>
+
+  <rect x="860" y="350" width="340" height="220" class="box"/>
+  <text x="895" y="400" class="box-title">Firebase Layer</text>
+  <text x="895" y="435" class="box-text">Google Authentication</text>
+  <text x="895" y="465" class="box-text">Firestore user profiles</text>
+  <text x="895" y="495" class="box-text">Diagnosis history and feedback</text>
+  <text x="895" y="525" class="box-text">Realtime preference updates</text>
+
+  <rect x="430" y="520" width="320" height="190" class="box"/>
+  <text x="465" y="570" class="box-title">Delivery Layer</text>
+  <text x="465" y="605" class="box-text">Express server with Vite middleware</text>
+  <text x="465" y="635" class="box-text">serves the app in development and</text>
+  <text x="465" y="665" class="box-text">static PWA assets in production.</text>
+
+  <rect x="860" y="640" width="340" height="150" class="box"/>
+  <text x="895" y="690" class="box-title">Deployment Outputs</text>
+  <text x="895" y="725" class="box-text">PWA manifest, service worker,</text>
+  <text x="895" y="755" class="box-text">optimized static build in dist/</text>
+
+  <path d="M340 275 L430 275" class="arrow"/>
+  <path d="M750 220 L860 200" class="arrow"/>
+  <path d="M750 300 L860 420" class="arrow"/>
+  <path d="M590 400 L590 520" class="arrow"/>
+  <path d="M750 615 L860 710" class="arrow"/>
+  <path d="M1030 290 L1030 350" class="arrow"/>
+</svg>

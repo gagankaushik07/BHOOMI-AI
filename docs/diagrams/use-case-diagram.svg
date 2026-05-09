@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5fbf6"/>
+      <stop offset="100%" stop-color="#e2f0e5"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#6f896f" flood-opacity="0.18"/>
+    </filter>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #153215; }
+      .subtitle { font: 500 16px Arial, sans-serif; fill: #5b725b; }
+      .system { fill: #ffffff; stroke: #7da07d; stroke-width: 2.4; rx: 28; filter: url(#shadow); }
+      .actor { fill: #dcefdc; stroke: #7ea67e; stroke-width: 2; rx: 22; filter: url(#shadow); }
+      .ellipse { fill: #f8fcf7; stroke: #88ac88; stroke-width: 2; }
+      .line { stroke: #336933; stroke-width: 3.2; }
+      .head { font: 700 22px Arial, sans-serif; fill: #224522; }
+      .text { font: 600 15px Arial, sans-serif; fill: #385738; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="920" fill="url(#bg)"/>
+  <text x="70" y="76" class="title">BHOOMI Use Case Diagram</text>
+  <text x="70" y="108" class="subtitle">Primary actor interactions with the AI farming companion platform</text>
+
+  <rect x="300" y="140" width="830" height="670" class="system"/>
+  <text x="630" y="190" class="head">BHOOMI AI Farming Companion</text>
+
+  <rect x="80" y="360" width="140" height="120" class="actor"/>
+  <text x="110" y="430" class="head">Farmer</text>
+
+  <rect x="1180" y="260" width="150" height="120" class="actor"/>
+  <text x="1215" y="330" class="head">Firebase</text>
+
+  <rect x="1180" y="500" width="150" height="120" class="actor"/>
+  <text x="1220" y="570" class="head">Gemini</text>
+
+  <ellipse cx="520" cy="270" rx="150" ry="48" class="ellipse"/>
+  <text x="448" y="276" class="text">Login with Google</text>
+
+  <ellipse cx="520" cy="390" rx="170" ry="48" class="ellipse"/>
+  <text x="414" y="396" class="text">Upload Plant Image</text>
+
+  <ellipse cx="520" cy="510" rx="185" ry="48" class="ellipse"/>
+  <text x="401" y="516" class="text">Analyze Plant Disease</text>
+
+  <ellipse cx="520" cy="630" rx="165" ry="48" class="ellipse"/>
+  <text x="422" y="636" class="text">View Diagnosis History</text>
+
+  <ellipse cx="875" cy="270" rx="170" ry="48" class="ellipse"/>
+  <text x="766" y="276" class="text">Get Crop Recommendation</text>
+
+  <ellipse cx="875" cy="390" rx="180" ry="48" class="ellipse"/>
+  <text x="754" y="396" class="text">Get Fertilizer Advisory</text>
+
+  <ellipse cx="875" cy="510" rx="170" ry="48" class="ellipse"/>
+  <text x="795" y="516" class="text">Chat with BHOOMI</text>
+
+  <ellipse cx="875" cy="630" rx="160" ry="48" class="ellipse"/>
+  <text x="785" y="636" class="text">Manage Preferences</text>
+
+  <line x1="220" y1="420" x2="370" y2="270" class="line"/>
+  <line x1="220" y1="420" x2="350" y2="390" class="line"/>
+  <line x1="220" y1="420" x2="335" y2="510" class="line"/>
+  <line x1="220" y1="420" x2="355" y2="630" class="line"/>
+  <line x1="220" y1="420" x2="705" y2="270" class="line"/>
+  <line x1="220" y1="420" x2="695" y2="390" class="line"/>
+  <line x1="220" y1="420" x2="705" y2="510" class="line"/>
+  <line x1="220" y1="420" x2="715" y2="630" class="line"/>
+
+  <line x1="1180" y1="320" x2="1025" y2="270" class="line"/>
+  <line x1="1180" y1="320" x2="1020" y2="630" class="line"/>
+  <line x1="1180" y1="560" x2="1045" y2="390" class="line"/>
+  <line x1="1180" y1="560" x2="1045" y2="510" class="line"/>
+  <line x1="1180" y1="560" x2="690" y2="510" class="line"/>
+</svg>
