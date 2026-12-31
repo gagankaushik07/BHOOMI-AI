@@ -1,94 +1,200 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", serif;
-  --font-sans: "Inter", sans-serif;
-  --color-earth-50: #f0f7f0;
-  --color-earth-100: #dcf0dc;
-  --color-earth-200: #b9e0b9;
-  --color-earth-300: #89c689;
-  --color-earth-400: #57a557;
-  --color-earth-500: #3b8a3b;
-  --color-earth-600: #2d6e2d;
-  --color-earth-700: #255825;
-  --color-earth-800: #1f461f;
-  --color-earth-900: #1a3a1a;
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Manrope", sans-serif;
+
+  --color-earth-50: #f5f6f1;
+  --color-earth-100: #e8eee7;
+  --color-earth-200: #d4e1d5;
+  --color-earth-300: #afc7b2;
+  --color-earth-400: #7da487;
+  --color-earth-500: #548263;
+  --color-earth-600: #326849;
+  --color-earth-700: #24543b;
+  --color-earth-800: #193f2d;
+  --color-earth-900: #123b2a;
+}
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color-scheme: light;
+  --app-bg: #f5f6f1;
+  --surface: #ffffff;
+  --surface-muted: #eef2ec;
+  --border-subtle: #e4e9e1;
+  --text-primary: #183b2b;
+  --text-secondary: #718075;
+  --brand-primary: #24543b;
+  --brand-accent: #d6a85f;
 }
 
 @layer base {
-  body {
-    @apply bg-earth-50 text-earth-900 font-sans antialiased;
-    background-image: radial-gradient(circle at 20% 20%, rgba(45, 110, 45, 0.05) 0%, transparent 40%),
-                      radial-gradient(circle at 80% 80%, rgba(45, 110, 45, 0.05) 0%, transparent 40%);
+  * {
+    box-sizing: border-box;
   }
-  
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--app-bg);
+  }
+
+  body {
+    @apply min-h-screen antialiased;
+    margin: 0;
+    background: var(--app-bg);
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-feature-settings: "ss01" on;
+  }
+
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
+    font-family: "Manrope", sans-serif;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+
+  button, input, textarea, select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: #c9dfcb;
+    color: #123b2a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #548263;
+    outline-offset: 3px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd7cb transparent;
   }
 }
 
 .card-organic {
-  @apply bg-white/80 backdrop-blur-md rounded-[32px] shadow-sm border border-earth-100 p-6 hover:shadow-md transition-all duration-300;
+  @apply bg-white rounded-2xl border p-6 transition-all duration-300;
+  border-color: var(--border-subtle);
+  box-shadow: 0 2px 12px rgba(24, 59, 43, 0.035);
+}
+
+.card-organic:hover {
+  box-shadow: 0 8px 28px rgba(24, 59, 43, 0.07);
+  border-color: #d3dfd2;
 }
 
 .btn-organic {
-  @apply bg-earth-600 text-white rounded-full px-6 py-3 font-medium transition-all hover:bg-earth-700 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold text-white transition-all duration-200;
+  background: var(--brand-primary);
+}
+
+.btn-organic:hover {
+  background: #193f2d;
+  box-shadow: 0 5px 16px rgba(36, 84, 59, 0.2);
+}
+
+.btn-organic:active {
+  transform: scale(0.98);
+}
+
+.btn-organic:disabled {
+  opacity: 0.5;
+  box-shadow: none;
 }
 
 .pill-image {
-  @apply rounded-[40px] overflow-hidden aspect-[3/4] object-cover;
+  @apply overflow-hidden rounded-2xl aspect-[3/4] object-cover;
 }
 
 .active-tab {
-  @apply underline underline-offset-8 decoration-2 decoration-earth-600;
+  color: var(--brand-primary);
+  position: relative;
 }
 
-/* Theme Overrides */
+.active-tab::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--brand-primary);
+}
+
 :root.dark {
-  --color-earth-50: #0a0f0a;
-  --color-earth-100: #1a2a1a;
-  --color-earth-200: #2a4a2a;
-  --color-earth-300: #3a6a3a;
-  --color-earth-400: #4a8a4a;
-  --color-earth-500: #5aa55a;
-  --color-earth-600: #6ac56a;
-  --color-earth-700: #7ae57a;
-  --color-earth-800: #8aff8a;
-  --color-earth-900: #f0f7f0;
+  color-scheme: dark;
+  --app-bg: #101a15;
+  --surface: #18251d;
+  --surface-muted: #202f25;
+  --border-subtle: #2b3b30;
+  --text-primary: #edf4ed;
+  --text-secondary: #9aab9c;
+  --brand-primary: #79aa83;
+  --brand-accent: #d6a85f;
+
+  --color-earth-50: #101a15;
+  --color-earth-100: #18251d;
+  --color-earth-200: #26382b;
+  --color-earth-300: #385540;
+  --color-earth-400: #588064;
+  --color-earth-500: #79aa83;
+  --color-earth-600: #91bd99;
+  --color-earth-700: #b0d0b4;
+  --color-earth-800: #d0e3d1;
+  --color-earth-900: #edf4ed;
 }
 
 :root.dark body {
-  @apply bg-earth-50 text-earth-900;
-  background-image: radial-gradient(circle at 20% 20%, rgba(106, 197, 106, 0.05) 0%, transparent 40%),
-                    radial-gradient(circle at 80% 80%, rgba(106, 197, 106, 0.05) 0%, transparent 40%);
+  background: var(--app-bg);
+  color: var(--text-primary);
 }
 
 :root.dark .card-organic {
-  @apply bg-earth-100/50 border-earth-200/20 text-earth-900;
+  background: var(--surface);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
 }
 
 :root.dark .bg-white {
-  @apply bg-earth-100;
+  background-color: var(--surface);
 }
 
 :root.dark .bg-white\/80 {
-  @apply bg-earth-100/80;
+  background-color: rgba(24, 37, 29, 0.8);
 }
 
 :root.light {
+  color-scheme: light;
   --color-earth-50: #ffffff;
-  --color-earth-100: #f3f4f6;
-  --color-earth-200: #e5e7eb;
-  --color-earth-300: #d1d5db;
-  --color-earth-400: #9ca3af;
-  --color-earth-500: #6b7280;
-  --color-earth-600: #4b5563;
-  --color-earth-700: #374151;
-  --color-earth-800: #1f2937;
-  --color-earth-900: #111827;
+  --color-earth-100: #f3f5f1;
+  --color-earth-200: #e5e9e3;
+  --color-earth-300: #cbd5ca;
+  --color-earth-400: #8a9a8b;
+  --color-earth-500: #687b6a;
+  --color-earth-600: #48644d;
+  --color-earth-700: #34513a;
+  --color-earth-800: #213e2b;
+  --color-earth-900: #172f21;
 }
 
 :root.light body {
-  background-image: none;
+  background: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .card-organic {
+    @apply rounded-xl p-4;
+  }
 }

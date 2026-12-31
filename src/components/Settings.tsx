@@ -3,13 +3,51 @@ import { Settings as SettingsIcon, User, Bell, Globe, Palette, LogOut, Save, Loa
 import { auth, signOut, db, doc, onSnapshot, updateUserPreferences, updateUserProfile } from '../firebase';
 import { motion } from 'motion/react';
 import { UserPreferences } from '../types';
+import i18n from '../i18n/config';
 
 const GUEST_PREFS_KEY = 'bhoomi_guest_preferences';
+
+const languageOptions = [
+  ['en', 'English'],
+  ['as', 'অসমীয়া (Assamese)'],
+  ['bn', 'বাংলা (Bengali)'],
+  ['brx', 'बड़ो (Bodo)'],
+  ['doi', 'डोगरी (Dogri)'],
+  ['gu', 'ગુજરાતી (Gujarati)'],
+  ['hi', 'हिन्दी (Hindi)'],
+  ['kn', 'ಕನ್ನಡ (Kannada)'],
+  ['ks', 'कॉशुर (Kashmiri)'],
+  ['kok', 'कोंकणी (Konkani)'],
+  ['mai', 'मैथिली (Maithili)'],
+  ['ml', 'മലയാളം (Malayalam)'],
+  ['mni', 'মৈতৈলোন্ (Manipuri)'],
+  ['mr', 'मराठी (Marathi)'],
+  ['ne', 'नेपाली (Nepali)'],
+  ['or', 'ଓଡ଼ିଆ (Odia)'],
+  ['pa', 'ਪੰਜਾਬੀ (Punjabi)'],
+  ['sa', 'संस्कृतम् (Sanskrit)'],
+  ['sat', 'ᱥᱟᱱᱛᱟᱲᱤ (Santali)'],
+  ['sd', 'سنڌي (Sindhi)'],
+  ['ta', 'தமிழ் (Tamil)'],
+  ['te', 'తెలుగు (Telugu)'],
+  ['ur', 'اردو (Urdu)'],
+] as const;
+
+const normalizeLanguage = (value: string) => {
+  const legacyNames: Record<string, string> = {
+    English: 'en',
+    Hindi: 'hi',
+    Punjabi: 'pa',
+    Marathi: 'mr',
+    Telugu: 'te',
+  };
+  return legacyNames[value] || value;
+};
 
 export const Settings: React.FC<{ user: any }> = ({ user }) => {
   const [prefs, setPrefs] = useState<UserPreferences>({
     theme: 'organic',
-    language: 'English',
+    language: 'en',
     notifications: true,
     displayName: auth.currentUser?.displayName || ''
   });
@@ -21,7 +59,9 @@ export const Settings: React.FC<{ user: any }> = ({ user }) => {
       const storedPrefs = window.localStorage.getItem(GUEST_PREFS_KEY);
       if (storedPrefs) {
         const parsed = JSON.parse(storedPrefs) as UserPreferences;
-        setPrefs((prev) => ({ ...prev, ...parsed }));
+        const nextPrefs = { ...prefs, ...parsed, language: normalizeLanguage(parsed.language || 'en') };
+        setPrefs(nextPrefs);
+        void i18n.changeLanguage(nextPrefs.language);
         document.documentElement.classList.remove('dark', 'light', 'organic');
         document.documentElement.classList.add(parsed.theme || 'organic');
       }
@@ -35,6 +75,7 @@ export const Settings: React.FC<{ user: any }> = ({ user }) => {
           setPrefs(prev => ({ 
             ...prev, 
             ...data.preferences, 
+            language: normalizeLanguage(data.preferences.language || 'en'),
             displayName: prev.displayName === (user?.displayName || '') ? (data.displayName || prev.displayName) : prev.displayName 
           }));
         }
@@ -43,6 +84,11 @@ export const Settings: React.FC<{ user: any }> = ({ user }) => {
 
     return () => unsubscribe();
   }, [user]);
+
+  const handleLanguageChange = (language: string) => {
+    setPrefs(prev => ({ ...prev, language }));
+    void i18n.changeLanguage(language);
+  };
 
   const handleThemeChange = (t: 'organic' | 'light' | 'dark') => {
     setPrefs({ ...prefs, theme: t });
@@ -172,14 +218,12 @@ export const Settings: React.FC<{ user: any }> = ({ user }) => {
               <label className="text-xs font-bold uppercase tracking-widest text-earth-400">Preferred Language</label>
               <select 
                 value={prefs.language}
-                onChange={(e) => setPrefs({ ...prefs, language: e.target.value })}
+                onChange={(e) => handleLanguageChange(e.target.value)}
                 className="w-full p-4 rounded-2xl border border-earth-100 bg-earth-50 text-earth-800 focus:outline-none focus:ring-2 focus:ring-earth-600"
               >
-                <option>English</option>
-                <option>Hindi</option>
-                <option>Punjabi</option>
-                <option>Marathi</option>
-                <option>Telugu</option>
+                {languageOptions.map(([code, name]) => (
+                  <option key={code} value={code}>{name}</option>
+                ))}
               </select>
             </div>
           </section>
